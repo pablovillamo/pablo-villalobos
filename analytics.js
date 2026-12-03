@@ -11,7 +11,56 @@
     // The choice still applies to this page if storage is unavailable.
   }
 
+  const entryKey = 'pv-blog-entry-v1';
+  const articlePath = /^\/blog\/([a-z0-9-]{1,80})\/?$/;
+  const article = location.pathname.match(articlePath)?.[1];
+  const campaignLinks = article ? Array.from(document.querySelectorAll('a[href]')).filter(link => {
+    const target = new URL(link.href);
+    return ['www.theecomaudit.com', 'theecommethod.com'].includes(target.hostname)
+      && target.searchParams.get('utm_source') === 'pablo_blog';
+  }) : [];
+  let searchEntry = null;
+
+  function updateArticleMeasurement(allowed) {
+    if (allowed) {
+      const ref = document.referrer ? new URL(document.referrer) : null;
+      const internal = ref && ref.origin === location.origin;
+      const params = new URLSearchParams(location.search);
+      const tagged = ['gclid', 'gbraid', 'wbraid', 'msclkid', 'fbclid', 'utm_source', 'utm_medium'].some(key => params.has(key));
+      const engine = ref && /^(?:(?:www\.)?google\.(?:com|co\.cr|com\.(?:mx|ar|co|pe|br|gt|ec)|cl|es)|(?:www\.)?bing\.com|(?:www\.)?duckduckgo\.com)$/.test(ref.hostname);
+      let previous;
+      try { previous = JSON.parse(sessionStorage.getItem(entryKey)); } catch {}
+      if (!tagged && article && engine) searchEntry = { article, time: Date.now() };
+      else if (!tagged && internal && previous && typeof previous.article === 'string'
+        && /^[a-z0-9-]{1,80}$/.test(previous.article) && Date.now() - previous.time >= 0
+        && Date.now() - previous.time < 30 * 60 * 1000) {
+        searchEntry = { article: previous.article, time: Date.now() };
+      } else searchEntry = null;
+    } else searchEntry = null;
+    try {
+      if (searchEntry) sessionStorage.setItem(entryKey, JSON.stringify(searchEntry));
+      else sessionStorage.removeItem(entryKey);
+    } catch {}
+    for (const link of campaignLinks) {
+      const target = new URL(link.href);
+      target.searchParams.set('utm_medium', searchEntry ? 'organic' : 'referral');
+      if (searchEntry) target.searchParams.set('utm_content', searchEntry.article);
+      else target.searchParams.delete('utm_content');
+      link.href = target.href;
+    }
+  }
+
+  document.addEventListener('click', event => {
+    if (preference !== 'accepted' || !tagLoaded) return;
+    const link = event.target.closest?.('a[href]');
+    if (!campaignLinks.includes(link)) return;
+    const destination = new URL(link.href);
+    window.gtag('event', destination.hostname === 'www.theecomaudit.com' ? 'blog_audit_click' : 'blog_method_click',
+      { article_slug: article, search_entry_article: searchEntry?.article || undefined });
+  });
+
   function startAnalytics() {
+    updateArticleMeasurement(true);
     window[disabledKey] = false;
     if (tagLoaded) {
       window.gtag('consent', 'update', { analytics_storage: 'granted' });
@@ -37,6 +86,7 @@
     });
 
     const tag = document.createElement('script');
+    if (article) window.gtag('event', 'blog_article_view', { article_slug: article, search_entry_article: searchEntry?.article || undefined });
     tag.async = true;
     tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
     document.head.append(tag);
@@ -53,6 +103,7 @@
     if (value === 'accepted') {
       startAnalytics();
     } else {
+      updateArticleMeasurement(false);
       window[disabledKey] = true;
       if (tagLoaded) {
         window.gtag('consent', 'update', { analytics_storage: 'denied' });
