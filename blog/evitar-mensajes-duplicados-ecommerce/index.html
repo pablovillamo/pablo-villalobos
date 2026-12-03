@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es-CR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cómo evitar mensajes duplicados en las automatizaciones de tu tienda | Pablo Villalobos</title>
+  <meta name="description" content="Detectá si dos aplicaciones reaccionan al mismo pedido. Diseñá una prueba de reintentos y un registro que permita explicar cada envío.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://www.pablo-villalobos.com/blog/evitar-mensajes-duplicados-ecommerce/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_CR">
+  <meta property="og:site_name" content="Pablo Villalobos">
+  <meta property="og:title" content="Cómo evitar mensajes duplicados en las automatizaciones de tu tienda">
+  <meta property="og:description" content="Detectá si dos aplicaciones reaccionan al mismo pedido. Diseñá una prueba de reintentos y un registro que permita explicar cada envío.">
+  <meta property="og:url" content="https://www.pablo-villalobos.com/blog/evitar-mensajes-duplicados-ecommerce/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/blog/assets/blog.css">
+  <link rel="stylesheet" href="/analytics.css">
+  <script src="/analytics.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Cómo evitar mensajes duplicados en las automatizaciones de tu tienda", "description": "Detectá si dos aplicaciones reaccionan al mismo pedido. Diseñá una prueba de reintentos y un registro que permita explicar cada envío.", "datePublished": "2026-12-02", "dateModified": "2026-12-02", "inLanguage": "es-CR", "author": {"@type": "Person", "name": "Pablo Villalobos", "url": "https://www.pablo-villalobos.com/pablo-villalobos/"}, "mainEntityOfPage": "https://www.pablo-villalobos.com/blog/evitar-mensajes-duplicados-ecommerce/", "articleSection": "Automatización y seguimiento"}</script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="progress" aria-hidden="true"></div>
+<header><nav class="wrap" aria-label="Navegación principal"><a class="brand" href="/">PABLO VILLALOBOS<b> /</b></a><div class="navlinks"><a href="/blog/">Blog</a><a href="/pablo-villalobos/">Sobre el autor</a></div></nav></header>
+<main class="wrap" id="contenido">
+  <div class="hero">
+    <div class="crumb"><a href="/blog/">Blog</a> / <a href="/blog/#automatizacion">Automatización y seguimiento</a></div>
+    <h1>Cómo evitar mensajes duplicados en las automatizaciones de tu tienda</h1>
+    <p class="intro">Detectá si dos aplicaciones reaccionan al mismo pedido. Diseñá una prueba de reintentos y un registro que permita explicar cada envío.</p>
+    <p class="meta">Por <a rel="author" href="/pablo-villalobos/">Pablo Villalobos</a> · <time datetime="2026-12-02">2 de diciembre de 2026</time></p>
+  </div>
+  <div class="layout">
+    <aside class="toc" aria-label="Índice de esta guía"><strong>En esta guía</strong><a href="#hace-un-inventario-de-envios">Hacé un inventario de envíos</a>
+<a href="#defini-cuando-cuenta-como-el-mismo-envio">Definí cuándo cuenta como el mismo envío</a>
+<a href="#proba-con-casos-controlados">Probá con casos controlados</a></aside>
+    <article>
+<p>Un comprador recibe dos confirmaciones iguales y pregunta si pagó dos veces. Tal vez solo hubo un pedido, pero Shopify, una aplicación de mensajería y una integración externa podían reaccionar al mismo cambio. Para corregirlo necesitás ubicar qué sistema envió cada mensaje.</p>
+<h2 id="hace-un-inventario-de-envios">Hacé un inventario de envíos</h2>
+<p>Para cada comunicación anotá disparador, canal, sistema que la envía, destinatario y condición de salida. Separá confirmación de pago, aviso de despacho y campaña comercial. Dos mensajes diferentes pueden ser razonables si responden a eventos diferentes. Si tienen el mismo propósito y el mismo destinatario, elegí un responsable principal.</p>
+<h2 id="defini-cuando-cuenta-como-el-mismo-envio">Definí cuándo cuenta como el mismo envío</h2>
+<p>Para una confirmación, una referencia útil combina pedido, tipo de mensaje y destinatario. Para un envío parcial puede necesitarse además la referencia del paquete. Registrá si el proveedor aceptó el mensaje y cómo se resolverá un estado incierto. Reenviar inmediatamente ante un tiempo de espera puede duplicar un aviso que ya salió.</p>
+<h2 id="proba-con-casos-controlados">Probá con casos controlados</h2>
+<p>Usá un destinatario de prueba autorizado. Simulá dos avisos del mismo evento, un cambio legítimo posterior y un pedido con dos paquetes. Comprobá que el primero se envíe una sola vez y que el aviso válido del segundo paquete llegue. Medí duplicados y mensajes legítimos suprimidos: arreglar uno silenciando todo también daña la experiencia.</p>
+
+    <section class="note"><h3>Guías relacionadas</h3><ul><li><a href="/blog/procedimiento-atencion-cambio-turno/">Cómo pasar conversaciones de ventas de un turno a otro</a></li><li><a href="/blog/avisos-de-reposicion-por-variante/">Cómo configurar avisos de reposición por talla y color</a></li></ul></section>
+    <p><a class="btn" href="https://www.theecomaudit.com/?utm_source=pablo_blog&amp;utm_medium=referral&amp;utm_campaign=evitar-mensajes-duplicados-ecommerce">Revisá tu tienda con The Ecom Audit</a></p>
+    </article>
+  </div>
+</main>
+<footer><div class="wrap"><a href="/blog/">Volver al blog</a> · <a href="/pablo-villalobos/">Sobre Pablo Villalobos</a></div></footer>
+<script src="/blog/assets/blog.js" defer></script>
+</body></html>
