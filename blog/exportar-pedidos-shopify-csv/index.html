@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es-CR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cómo exportar pedidos de Shopify a CSV sin duplicar las ventas | Pablo Villalobos</title>
+  <meta name="description" content="Exportá pedidos para analizar artículos y ventas. Aprendé por qué hay varias filas para una compra y cómo comprobar tus totales antes de compartir el archivo.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://www.pablo-villalobos.com/blog/exportar-pedidos-shopify-csv/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_CR">
+  <meta property="og:site_name" content="Pablo Villalobos">
+  <meta property="og:title" content="Cómo exportar pedidos de Shopify a CSV sin duplicar las ventas">
+  <meta property="og:description" content="Exportá pedidos para analizar artículos y ventas. Aprendé por qué hay varias filas para una compra y cómo comprobar tus totales antes de compartir el archivo.">
+  <meta property="og:url" content="https://www.pablo-villalobos.com/blog/exportar-pedidos-shopify-csv/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/blog/assets/blog.css">
+  <link rel="stylesheet" href="/analytics.css">
+  <script src="/analytics.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Cómo exportar pedidos de Shopify a CSV sin duplicar las ventas", "description": "Exportá pedidos para analizar artículos y ventas. Aprendé por qué hay varias filas para una compra y cómo comprobar tus totales antes de compartir el archivo.", "datePublished": "2026-12-02", "dateModified": "2026-12-02", "inLanguage": "es-CR", "author": {"@type": "Person", "name": "Pablo Villalobos", "url": "https://www.pablo-villalobos.com/pablo-villalobos/"}, "mainEntityOfPage": "https://www.pablo-villalobos.com/blog/exportar-pedidos-shopify-csv/", "articleSection": "Operación e inventario"}</script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="progress" aria-hidden="true"></div>
+<header><nav class="wrap" aria-label="Navegación principal"><a class="brand" href="/">PABLO VILLALOBOS<b> /</b></a><div class="navlinks"><a href="/blog/">Blog</a><a href="/pablo-villalobos/">Sobre el autor</a></div></nav></header>
+<main class="wrap" id="contenido">
+  <div class="hero">
+    <div class="crumb"><a href="/blog/">Blog</a> / <a href="/blog/#operacion">Operación e inventario</a></div>
+    <h1>Cómo exportar pedidos de Shopify a CSV sin duplicar las ventas</h1>
+    <p class="intro">Exportá pedidos para analizar artículos y ventas. Aprendé por qué hay varias filas para una compra y cómo comprobar tus totales antes de compartir el archivo.</p>
+    <p class="meta">Por <a rel="author" href="/pablo-villalobos/">Pablo Villalobos</a> · <time datetime="2026-12-02">2 de diciembre de 2026</time></p>
+  </div>
+  <div class="layout">
+    <aside class="toc" aria-label="Índice de esta guía"><strong>En esta guía</strong><a href="#empeza-por-un-periodo-que-puedas-comprobar">Empezá por un período que puedas comprobar</a>
+<a href="#prepara-dos-vistas-diferentes">Prepará dos vistas diferentes</a>
+<a href="#revisa-antes-de-enviar">Revisá antes de enviar</a></aside>
+    <article>
+<p>Si exportaste pedidos de Shopify y la hoja tiene más filas que compras, abrí uno de los pedidos con varios artículos. El archivo puede dedicar una fila a cada línea del pedido. Esa estructura sirve para estudiar productos, pero contar filas como pedidos infla el resultado.</p>
+<h2 id="empeza-por-un-periodo-que-puedas-comprobar">Empezá por un período que puedas comprobar</h2>
+<p>Desde Pedidos en el administrador, aplicá el filtro que necesitás y elegí Exportar. Verificá si estás exportando la página actual, pedidos seleccionados o el conjunto del período. Abrí el CSV en una hoja de cálculo e importá los identificadores como texto para conservar ceros iniciales cuando existan. Revisá también zona horaria, moneda y separador decimal.</p>
+<p>Elegí primero un día donde reconozcás un pedido de un solo producto y otro con dos referencias. Ubicá número de pedido, cantidades, artículos y total. Algunas columnas pueden quedar vacías en las filas adicionales. Conservá una copia original para poder volver atrás.</p>
+<h2 id="prepara-dos-vistas-diferentes">Prepará dos vistas diferentes</h2>
+<p>Para ventas por pedido, construí una fila por identificador y verificá descuentos, devolución y estado de pago antes de sumar. Para unidades por producto, sí necesitás las líneas de artículos y sus cantidades. Que un producto tenga dos unidades en una sola fila es otra razón para evitar contar filas.</p>
+<h2 id="revisa-antes-de-enviar">Revisá antes de enviar</h2>
+<p>Contrastá varios pedidos contra el administrador, incluyendo uno cancelado o reembolsado. Explicá si estás reportando ventas creadas, cobros o ventas netas. Si contabilidad solo necesita totales, eliminá nombres, direcciones y correos en la copia que compartís. Una diferencia por fecha de reembolso se explica conciliando períodos, no ajustando a mano el total para que cierre.</p>
+<p class="source">Documentación oficial · <a href="https://help.shopify.com/es/manual/fulfillment/managing-orders/exporting-orders">Shopify · Cómo exportar los pedidos</a></p>
+    <section class="note"><h3>Guías relacionadas</h3><ul><li><a href="/blog/medir-ventas-asistidas-whatsapp/">Cómo medir ventas por WhatsApp que empezaron en tu tienda online</a></li>
+<li><a href="/blog/reducir-cambios-devoluciones-ecommerce/">Cómo reducir cambios y devoluciones corrigiendo su causa</a></li></ul></section>
+    <p><a class="btn" href="https://www.theecomaudit.com/?utm_source=pablo_blog&amp;utm_medium=referral&amp;utm_campaign=exportar-pedidos-shopify-csv">Revisá tu tienda con The Ecom Audit</a></p>
+    </article>
+  </div>
+</main>
+<footer><div class="wrap"><a href="/blog/">Volver al blog</a> · <a href="/pablo-villalobos/">Sobre Pablo Villalobos</a></div></footer>
+<script src="/blog/assets/blog.js" defer></script>
+</body></html>
