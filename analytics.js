@@ -19,6 +19,9 @@
     return ['www.theecomaudit.com', 'theecommethod.com'].includes(target.hostname)
       && target.searchParams.get('utm_source') === 'pablo_blog';
   }) : [];
+  const authorityRoute = location.pathname.match(/^\/videos\/([a-z0-9-]{1,80})\/?$/)?.[1]
+    ? 'video:' + location.pathname.match(/^\/videos\/([a-z0-9-]{1,80})\/?$/)[1]
+    : /^\/consultor-shopify-costa-rica\/?$/.test(location.pathname) ? 'service:consultor-shopify-costa-rica' : null;
   let searchEntry = null;
 
   function updateArticleMeasurement(allowed) {
@@ -53,6 +56,16 @@
   document.addEventListener('click', event => {
     if (preference !== 'accepted' || !tagLoaded) return;
     const link = event.target.closest?.('a[href]');
+    if (!link) return;
+    if (authorityRoute && !article) {
+      const target = new URL(link.href);
+      if (['www.theecomaudit.com','theecomaudit.com','theecommethod.com'].includes(target.hostname)
+          && ['pablo_site','pablo_video'].includes(target.searchParams.get('utm_source'))) {
+        window.gtag('event', target.hostname === 'theecommethod.com' ? 'authority_method_click' : 'authority_audit_click',
+          { content_route: authorityRoute });
+      }
+      return;
+    }
     if (!campaignLinks.includes(link)) return;
     const destination = new URL(link.href);
     window.gtag('event', destination.hostname === 'www.theecomaudit.com' ? 'blog_audit_click' : 'blog_method_click',
@@ -87,6 +100,7 @@
 
     const tag = document.createElement('script');
     if (article) window.gtag('event', 'blog_article_view', { article_slug: article, search_entry_article: searchEntry?.article || undefined });
+    if (authorityRoute) window.gtag('event', 'authority_page_view', { content_route: authorityRoute });
     tag.async = true;
     tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
     document.head.append(tag);
