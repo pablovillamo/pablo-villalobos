@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://www.pablo-villalobos.com/sitemap.xml
+Sitemap: https://www.pablo-villalobos.com/sitemap-videos.xml
