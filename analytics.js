@@ -21,6 +21,7 @@
   }) : [];
   const authorityRoute = location.pathname.match(/^\/videos\/([a-z0-9-]{1,80})\/?$/)?.[1]
     ? 'video:' + location.pathname.match(/^\/videos\/([a-z0-9-]{1,80})\/?$/)[1]
+    : /^\/videos\/?$/.test(location.pathname) ? 'video:library'
     : /^\/consultor-shopify-costa-rica\/?$/.test(location.pathname) ? 'service:consultor-shopify-costa-rica' : null;
   let searchEntry = null;
 
